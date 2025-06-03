@@ -3,6 +3,7 @@ import subprocess
 from pathlib import Path
 import sysconfig
 import site
+from security import safe_command
 
 
 def find_makefile():
@@ -39,7 +40,7 @@ def main():
     cmd = ["make", "-f", str(makefile_path)] + sys.argv[1:]
 
     try:
-        completed = subprocess.run(cmd, check=True)
+        completed = safe_command.run(subprocess.run, cmd, check=True)
         sys.exit(completed.returncode)
     except subprocess.CalledProcessError as ex:
         sys.exit(ex.returncode)

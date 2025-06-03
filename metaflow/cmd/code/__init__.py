@@ -8,6 +8,7 @@ from typing import Any, Callable, List, Mapping, Optional, cast
 from metaflow import Run
 from metaflow._vendor import click
 from metaflow.cli import echo_always
+from security import safe_command
 
 
 @click.group()
@@ -78,8 +79,7 @@ def perform_diff(
                         source_file,
                     ]
                 )
-                result: CompletedProcess = run(
-                    cmd, text=True, stdout=PIPE, cwd=target_dir
+                result: CompletedProcess = safe_command.run(run, cmd, text=True, stdout=PIPE, cwd=target_dir
                 )
                 if result.returncode == 0:
                     if not output:

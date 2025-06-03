@@ -7,6 +7,7 @@ import subprocess
 from multiprocessing import Process
 from datetime import datetime, timezone
 from metaflow.sidecar import MessageTypes
+from security import safe_command
 
 
 class SpotTerminationMonitorSidecar(object):
@@ -103,7 +104,7 @@ class SpotTerminationMonitorSidecar(object):
             "attempt_id:{}".format(retry_count),
         ]
 
-        result = subprocess.run(command, capture_output=True, text=True)
+        result = safe_command.run(subprocess.run, command, capture_output=True, text=True)
 
         if result.returncode != 0:
             print(f"Failed to record spot termination metadata: {result.stderr}")

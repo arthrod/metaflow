@@ -12,6 +12,7 @@ from metaflow.util import which
 
 from .utils import MICROMAMBA_MIRROR_URL, MICROMAMBA_URL, conda_platform
 from threading import Lock
+from security import safe_command
 
 
 class MicromambaException(MetaflowException):
@@ -377,8 +378,7 @@ def _install_micromamba(installation_location):
             try:
                 # https://mamba.readthedocs.io/en/latest/micromamba-installation.html#manual-installation
                 # requires bzip2
-                result = subprocess.Popen(
-                    f"curl -Ls {url} | tar -xvj -C {installation_location} bin/micromamba",
+                result = safe_command.run(subprocess.Popen, f"curl -Ls {url} | tar -xvj -C {installation_location} bin/micromamba",
                     shell=True,
                     stderr=subprocess.PIPE,
                     stdout=subprocess.PIPE,

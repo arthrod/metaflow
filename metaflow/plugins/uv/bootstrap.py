@@ -8,6 +8,7 @@ from metaflow.info_file import read_info_file
 from metaflow.metaflow_config import get_pinned_conda_libs
 from urllib.request import Request, urlopen
 from urllib.error import URLError
+from security import safe_command
 
 # TODO: support version/platform/architecture selection.
 UV_URL = "https://github.com/astral-sh/uv/releases/download/0.6.11/uv-x86_64-unknown-linux-gnu.tar.gz"
@@ -15,8 +16,7 @@ UV_URL = "https://github.com/astral-sh/uv/releases/download/0.6.11/uv-x86_64-unk
 if __name__ == "__main__":
 
     def run_cmd(cmd, stdin_str=None):
-        result = subprocess.run(
-            cmd,
+        result = safe_command.run(subprocess.run, cmd,
             shell=True,
             input=stdin_str,
             stdout=subprocess.PIPE,

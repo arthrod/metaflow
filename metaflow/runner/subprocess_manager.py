@@ -10,6 +10,7 @@ import threading
 from typing import Callable, Dict, Iterator, List, Optional, Tuple
 
 from .utils import check_process_exited
+from security import safe_command
 
 
 def kill_processes_and_descendants(pids: List[str], termination_timeout: float):
@@ -331,8 +332,7 @@ class CommandManager(object):
                 pipe.close()
 
             try:
-                self.process = subprocess.Popen(
-                    self.command,
+                self.process = safe_command.run(subprocess.Popen, self.command,
                     cwd=self.cwd,
                     env=self.env,
                     stdout=subprocess.PIPE,

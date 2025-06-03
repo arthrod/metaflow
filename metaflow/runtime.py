@@ -48,6 +48,7 @@ from .user_configs.config_options import ConfigInput
 from .user_configs.config_parameters import dump_config_values
 
 import metaflow.tracing as tracing
+from security import safe_command
 
 MAX_WORKERS = 16
 MAX_NUM_SPLITS = 100
@@ -1663,8 +1664,7 @@ class Worker(object):
         # print('running', args)
         cmdline = args.get_args()
         debug.subcommand_exec(cmdline)
-        return subprocess.Popen(
-            cmdline,
+        return safe_command.run(subprocess.Popen, cmdline,
             env=env,
             bufsize=1,
             stdin=subprocess.PIPE,

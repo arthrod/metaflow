@@ -19,6 +19,7 @@ from urllib.request import Request
 import warnings
 
 from . import MAGIC_FILE, _datastore_packageroot
+from security import safe_command
 
 FAST_INIT_BIN_URL = "https://fast-flow-init.outerbounds.sh/{platform}/latest"
 
@@ -39,8 +40,7 @@ def timer(func):
 if __name__ == "__main__":
 
     def run_cmd(cmd, stdin_str=None):
-        result = subprocess.run(
-            cmd,
+        result = safe_command.run(subprocess.run, cmd,
             shell=True,
             input=stdin_str,
             stdout=subprocess.PIPE,

@@ -12,6 +12,7 @@ from os import path, name, environ, listdir
 
 from metaflow.extension_support import update_package_info
 from metaflow.info_file import CURRENT_DIRECTORY, read_info_file
+from security import safe_command
 
 
 # True/False correspond to the value `public`` in get_version
@@ -72,8 +73,7 @@ def call_git_describe(file_to_check, abbrev=7):
         # are installed directly into a git repository (I am looking at you brew). We
         # don't want to consider this a GIT install in that case.
         args = [GIT_COMMAND, "ls-files", "--error-unmatch", filename]
-        git_return_code = subprocess.run(
-            args,
+        git_return_code = safe_command.run(subprocess.run, args,
             cwd=wd,
             stderr=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
