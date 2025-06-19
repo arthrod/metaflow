@@ -7,6 +7,7 @@ import subprocess
 from multiprocessing import Process
 from datetime import datetime, timezone
 from metaflow.sidecar import MessageTypes
+from security import safe_requests
 
 
 class SpotTerminationMonitorSidecar(object):
@@ -54,7 +55,7 @@ class SpotTerminationMonitorSidecar(object):
     def _make_ec2_request(self, url, timeout):
         token = self._get_imds_token()
         headers = {"X-aws-ec2-metadata-token": token} if token else {}
-        response = requests.get(url=url, headers=headers, timeout=timeout)
+        response = safe_requests.get(url=url, headers=headers, timeout=timeout)
         return response
 
     def _is_aws_spot_instance(self):

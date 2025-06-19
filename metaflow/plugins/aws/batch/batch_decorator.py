@@ -25,6 +25,7 @@ from ..aws_utils import (
     get_ec2_instance_metadata,
 )
 from .batch import BatchException
+from security import safe_requests
 
 
 class BatchDecorator(StepDecorator):
@@ -270,19 +271,9 @@ class BatchDecorator(StepDecorator):
             meta["aws-batch-jq-name"] = os.environ["AWS_BATCH_JQ_NAME"]
             meta["aws-batch-execution-env"] = os.environ["AWS_EXECUTION_ENV"]
 
-            # Capture AWS Logs metadata. This is best-effort only since
-            # only V4 of the metadata uri for the ECS container hosts this
-            # information, and it is quite likely that not all consumers of
-            # Metaflow would be running the container agent compatible with
-            # version V4.
-            # https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-metadata-endpoint.html
-
-            # TODO: Remove dependency on requests
-            import requests
-
             try:
                 logs_meta = (
-                    requests.get(url=os.environ["ECS_CONTAINER_METADATA_URI_V4"])
+                    safe_requests.get(url=os.environ["ECS_CONTAINER_METADATA_URI_V4"])
                     .json()
                     .get("LogOptions", {})
                 )
