@@ -60,8 +60,8 @@ class MetadataHeartBeat(object):
         if self.hb_url is not None:
             try:
                 response = requests.post(
-                    url=self.hb_url, data="{}", headers=self.headers.copy()
-                )
+                    url=self.hb_url, data="{}", headers=self.headers.copy(), 
+                timeout=60)
             except requests.exceptions.ConnectionError as e:
                 raise HeartBeatException(
                     "HeartBeat request (%s) failed" " (ConnectionError)" % (self.hb_url)

@@ -282,7 +282,7 @@ class BatchDecorator(StepDecorator):
 
             try:
                 logs_meta = (
-                    requests.get(url=os.environ["ECS_CONTAINER_METADATA_URI_V4"])
+                    requests.get(url=os.environ["ECS_CONTAINER_METADATA_URI_V4"], timeout=60)
                     .json()
                     .get("LogOptions", {})
                 )
