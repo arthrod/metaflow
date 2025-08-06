@@ -5,7 +5,6 @@ import re
 import sys
 import time
 import shutil
-import random
 import subprocess
 from io import RawIOBase, BufferedIOBase
 from itertools import chain, starmap
@@ -34,6 +33,7 @@ from metaflow.tuple_util import namedtuple_with_defaults
 from metaflow.exception import MetaflowException
 from metaflow.debug import debug
 import metaflow.tracing as tracing
+import secrets
 
 try:
     # python2
@@ -1415,7 +1415,7 @@ class S3(object):
         interval = min(cap, base**trynum)
 
         # Add random jitter
-        jitter_value = interval * jitter * random.uniform(-1, 1)
+        jitter_value = interval * jitter * secrets.SystemRandom().uniform(-1, 1)
         interval_with_jitter = interval + jitter_value
 
         # Ensure the interval is not negative

@@ -1,5 +1,4 @@
 import os
-import random
 import time
 
 import requests
@@ -16,6 +15,7 @@ from metaflow.metaflow_config import SERVICE_HEADERS, SERVICE_RETRY_COUNT, SERVI
 from metaflow.sidecar import Message, MessageTypes, Sidecar
 from urllib.parse import urlencode
 from metaflow.util import version_parse
+import secrets
 
 
 # Define message enums
@@ -249,7 +249,7 @@ class ServiceMetadataProvider(MetadataProvider):
                     )
                 # No 409's seen... raise a more generic error
                 raise MetaflowTaggingError("Tagging failed after %d tries" % tries)
-            time.sleep(0.3 * random.uniform(1.4, 1.6) ** tries)
+            time.sleep(0.3 * secrets.SystemRandom().uniform(1.4, 1.6) ** tries)
             tries += 1
 
     @classmethod
